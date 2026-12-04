@@ -1,4 +1,4 @@
-# Setting up and using the supply
+# Setting up and using the TinyBench power supply
 
 ## First boot: pick any of three ways to join your Wi-Fi
 

@@ -1,6 +1,6 @@
 # TinyBench
 
-**A pocket Wi-Fi USB-C bench supply.**
+**The TinyBench power supply: a pocket Wi-Fi USB-C bench supply.**
 
 A gum-pack-sized bench power supply that runs from any USB-C PD charger and is controlled from your phone.
 Plug a charger into the back, take power from the XT30 on the front, and set voltage, current limit and output

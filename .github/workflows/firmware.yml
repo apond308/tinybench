@@ -73,7 +73,7 @@ jobs:
             cp "out/tinybench-$v-merged.bin" "site/firmware/$v.bin"
             cat > "site/manifest-$v.json" <<EOF
           {
-            "name": "TinyBench ($v)",
+            "name": "TinyBench power supply ($v)",
             "version": "$version",
             "new_install_prompt_erase": true,
             "new_install_improv_wait_time": 15,
