@@ -17,23 +17,30 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: espressif/idf:v6.0.3
     strategy:
       matrix:
         variant: [picopd, picopd-oled]
+    env:
+      IDF_IMAGE: espressif/idf:v6.0.3
     steps:
+      - name: Free disk space for the ~15 GB ESP-IDF image
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune -af > /dev/null
+          df -h /
       - uses: actions/checkout@v4
       - name: Build ${{ matrix.variant }}
-        shell: bash
-        working-directory: firmware
         run: |
-          . "$IDF_PATH/export.sh" > /dev/null
-          idf.py --preset ${{ matrix.variant }} build
-          cd build/${{ matrix.variant }}
-          python -m esptool --chip esp32c3 merge-bin -o merged.bin @flash_args
-          mkdir -p "$GITHUB_WORKSPACE/out"
-          cp merged.bin "$GITHUB_WORKSPACE/out/wifi-pd-supply-${{ matrix.variant }}-merged.bin"
-          cp picopd-supply.bin "$GITHUB_WORKSPACE/out/wifi-pd-supply-${{ matrix.variant }}-ota.bin"
+          docker run --rm -v "$PWD:/project" -w /project/firmware -e VARIANT=${{ matrix.variant }} \
+            --user "$(id -u):$(id -g)" -e HOME=/tmp "$IDF_IMAGE" bash -c '
+              set -e
+              . "$IDF_PATH/export.sh" > /dev/null
+              idf.py --preset "$VARIANT" build
+              cd "build/$VARIANT"
+              python -m esptool --chip esp32c3 merge-bin -o merged.bin @flash_args'
+          mkdir -p out
+          cp "firmware/build/${{ matrix.variant }}/merged.bin" "out/wifi-pd-supply-${{ matrix.variant }}-merged.bin"
+          cp "firmware/build/${{ matrix.variant }}/picopd-supply.bin" "out/wifi-pd-supply-${{ matrix.variant }}-ota.bin"
       - uses: actions/upload-artifact@v4
         with:
           name: firmware-${{ matrix.variant }}
