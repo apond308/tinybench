@@ -31,10 +31,19 @@ It's built from two off-the-shelf boards and a 3D-printed case, with no custom P
 
 ## Status
 
-Working prototype (PicoPD Pro version). Verified on hardware with firmware v0.1.4: power-chip control, live
-readings, fixed-voltage charger profiles, OTA updates. Firmware v0.2.x adds the setup page, Improv and Home
-Assistant; v0.2.1 boots and serves the page on hardware, the rest is **not yet tested**. Still to verify before calling it v1:
-setup, Improv and Home Assistant on hardware, behaviour under a real load, and the items in [docs/safety.md](docs/safety.md#known-limitations).
+Working prototype (PicoPD Pro version), not yet v1.
+
+| Feature | Tested on hardware? |
+|---|---|
+| Power-chip control, live readings, fixed-voltage charger profiles, output switch | ✅ (v0.1.4) |
+| Over-the-air updates | ✅ (v0.1.1) |
+| Web page with no login, setup page, joining Wi-Fi from the setup page | ✅ (v0.2.1) |
+| Bluetooth (Improv) Wi-Fi setup | ⚠️ **not yet tested** |
+| Home Assistant over MQTT | ⚠️ **not yet tested** |
+| Output under a real load (current reading, trips), 28 V EPR | ⚠️ not yet tested |
+| Browser flasher, Improv over USB | ⚠️ not yet tested |
+
+Also read the known limitations in [docs/safety.md](docs/safety.md#known-limitations).
 
 ## Choose your build
 
@@ -51,9 +60,13 @@ Pick one variant and use its name everywhere: the firmware preset, the case file
 | `rotopd-encoder` | RotoPD Pro | | ✅ | coming soon | coming soon |
 | `rotopd-oled-encoder` | RotoPD Pro | ✅ | ✅ | coming soon | coming soon |
 
-Build the firmware for a variant with one command (ESP-IDF v6.0):
+**No tools?** Flash a prebuilt `picopd` or `picopd-oled` firmware from Chrome or Edge with the
+[browser flasher](https://apond308.github.io/wifi-pd-supply/). It can also send your Wi-Fi details right after flashing.
+
+Or build the firmware for a variant yourself (ESP-IDF v6.0), from the `firmware/` folder:
 
 ```
+cd firmware
 idf.py --preset picopd-oled build
 idf.py --preset picopd-oled -p <PORT> flash
 ```
@@ -75,16 +88,17 @@ Read [safety](docs/safety.md) first. Stuck? See [troubleshooting](docs/troublesh
 ## Repository layout
 
 ```
-main/            ESP32-C3 firmware (ESP-IDF v6.0)
-variants/        per-variant firmware settings, selected by CMakePresets.json
-rp2040-sleep/    tiny firmware that parks the PicoPD's own RP2040 so the ESP32 can own the power chip
-hardware/        OpenSCAD enclosures for both boards + make_stls.sh
-docs/            build and user guides
+firmware/                 ESP32-C3 firmware (ESP-IDF v6.0): main/, CMakePresets.json, sdkconfig.defaults
+firmware/variants/        per-variant firmware settings, selected by CMakePresets.json
+firmware/rp2040-sleep/    tiny firmware that parks the PicoPD's own RP2040 so the ESP32 can own the power chip
+hardware/                 OpenSCAD enclosures for both boards + make_stls.sh
+docs/                     build and user guides
+flasher/                  browser flasher page (ESP Web Tools), built and published by GitHub Actions
 ```
 
 ## License
 
-- Firmware (`main/`, `rp2040-sleep/`, build files): [MIT](LICENSE)
+- Firmware (`firmware/`, `flasher/`, build files): [MIT](LICENSE)
 - Enclosures (`hardware/`) and documentation (`docs/`): [CC BY-SA 4.0](hardware/LICENSE.md)
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for what this builds on.

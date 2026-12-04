@@ -4,6 +4,8 @@ No header pins anywhere: every wire is soldered straight into a plated hole. Pic
 header positions: 1 = SDA0, 2 = SCL0, 3 / 8 / 37 / 38 = GND, 35 = +3.3 V, 36 = +5 V, 39 / 40 = switched VBUS
 output. All pins used are at the PicoPD's USB-C end. The holes are 1.0 mm.
 
+![Wiring diagram: PicoPD Pro, ESP32-C3 Super Mini, fuse, TVS and XT30](images/wiring_picopd.svg)
+
 > Never run 5 A through Dupont jumpers or the supplied header strips. Use both VBUS holes and two GND holes.
 
 ## Power path
@@ -44,4 +46,4 @@ Leave unconnected on the Super Mini: 3.3, GPIO1, GPIO2, GPIO8 (status LED) and G
 - ESP32 wires (7-10) run under the PicoPD from its far end and are soldered from the top.
 - Keep the 5 A wires away from the Super Mini's antenna end; the PicoPD board should sit between them.
 
-TODO: add a wiring diagram (SVG) and photos.
+Build photos are coming once the first unit is assembled.

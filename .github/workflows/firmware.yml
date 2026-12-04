@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: MIT
+# Builds the firmware for every finished variant, publishes the browser flasher (GitHub Pages) from main,
+# and attaches binaries, STLs and rp2040_sleep.uf2 to a GitHub release when a v* tag is pushed.
+name: firmware
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: firmware-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v6.0.3
+    strategy:
+      matrix:
+        variant: [picopd, picopd-oled]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ${{ matrix.variant }}
+        shell: bash
+        working-directory: firmware
+        run: |
+          . "$IDF_PATH/export.sh" > /dev/null
+          idf.py --preset ${{ matrix.variant }} build
+          cd build/${{ matrix.variant }}
+          python -m esptool --chip esp32c3 merge-bin -o merged.bin @flash_args
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp merged.bin "$GITHUB_WORKSPACE/out/wifi-pd-supply-${{ matrix.variant }}-merged.bin"
+          cp picopd-supply.bin "$GITHUB_WORKSPACE/out/wifi-pd-supply-${{ matrix.variant }}-ota.bin"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ matrix.variant }}
+          path: out/
+
+  pages:
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: firmware-*
+          merge-multiple: true
+          path: out
+      - name: Assemble the flasher site
+        shell: bash
+        run: |
+          version=$(sed -n 's/.*PROJECT_VER "\(.*\)".*/\1/p' firmware/CMakeLists.txt)
+          mkdir -p site/firmware
+          cp flasher/index.html site/
+          for v in picopd picopd-oled; do
+            cp "out/wifi-pd-supply-$v-merged.bin" "site/firmware/$v.bin"
+            cat > "site/manifest-$v.json" <<EOF
+          {
+            "name": "Wi-Fi PD supply ($v)",
+            "version": "$version",
+            "new_install_prompt_erase": true,
+            "new_install_improv_wait_time": 15,
+            "builds": [
+              { "chipFamily": "ESP32-C3", "parts": [ { "path": "firmware/$v.bin", "offset": 0 } ] }
+            ]
+          }
+          EOF
+          done
+          ls -R site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: firmware-*
+          merge-multiple: true
+          path: out
+      - name: Render the enclosure STLs
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq openscad > /dev/null
+          bash hardware/make_stls.sh
+          for d in picopd rotopd; do
+            for f in hardware/$d/stl/*.stl; do cp "$f" "out/$d-$(basename "$f")"; done
+          done
+          cp firmware/rp2040-sleep/rp2040_sleep.uf2 out/
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" out/* --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md. Flash from the browser: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"

@@ -2,6 +2,12 @@
 
 User-facing changes, newest first. Versions match the firmware version shown at the bottom of the web page.
 
+## Unreleased
+- Own repository: firmware in `firmware/`, enclosures in `hardware/`, guides in `docs/`.
+- Browser flasher (ESP Web Tools) published by GitHub Actions; releases carry merged and OTA binaries, STLs and
+  `rp2040_sleep.uf2`.
+- Wiring diagram; full CC BY-SA 4.0 text in `hardware/LICENSE.md`.
+
 ## 0.2.1 (2026-12-04)
 - No login by default: the page, API and firmware updates open straight away, with no browser password prompt and no
   forced setup page. The device password is now an opt-in build option (`CONFIG_SUPPLY_WEB_PASSWORD`); when it is

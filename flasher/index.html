@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Browser flasher. GitHub Actions copies this page next to firmware/<variant>/merged.bin and
+     manifest-<variant>.json and publishes it with GitHub Pages (.github/workflows/firmware.yml). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi PD supply: flash the firmware</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f6f4; --card:#fff; --fg:#1d1d1b; --mut:#6b6b66; --line:#e2e2dc; --acc:#2a5bd7; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141413; --card:#1f1f1d; --fg:#ececea; --mut:#9a9a94; --line:#333330; --acc:#6d93f2; } }
+  body { margin:0; font:16px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width:620px; margin:0 auto; padding:24px 16px; display:grid; gap:16px; }
+  h1 { font-size:1.4rem; margin:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; display:grid; gap:10px; }
+  .muted { color:var(--mut); font-size:.9rem; margin:0; }
+  label { display:flex; gap:8px; align-items:center; }
+  a { color:var(--acc); }
+  esp-web-install-button button { font:inherit; font-weight:600; border:none; border-radius:10px; padding:12px 18px;
+                                  background:var(--acc); color:#fff; cursor:pointer; }
+  ol { margin:0; padding-left:20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Flash the Wi-Fi PD supply firmware</h1>
+  <p class="muted">For the ESP32-C3 Super Mini in the pocket USB-C bench supply. Version <b id="ver">…</b>.
+    <a href="https://github.com/apond308/wifi-pd-supply">Project page</a></p>
+
+  <div class="card">
+    <strong>1. Pick your build</strong>
+    <label><input type="radio" name="variant" value="picopd" checked> PicoPD Pro</label>
+    <label><input type="radio" name="variant" value="picopd-oled"> PicoPD Pro + OLED lid</label>
+    <p class="muted">Other variants are coming soon. See the variant table in the README.</p>
+  </div>
+
+  <div class="card">
+    <strong>2. Plug in and flash</strong>
+    <ol>
+      <li>Plug <b>only</b> the Super Mini into this computer with a data USB-C cable. Never plug the PicoPD's own
+        USB-C in at the same time.</li>
+      <li>Click the button, choose the board's serial port, and install.</li>
+      <li>When it's done it offers to send your Wi-Fi details over USB. Do that, or skip it and use the supply's
+        hotspot later.</li>
+    </ol>
+    <esp-web-install-button id="install" manifest="manifest-picopd.json">
+      <span slot="unsupported">This browser can't flash over USB. Use Chrome or Edge on a desktop computer.</span>
+      <span slot="not-allowed">Flashing needs a secure (https) page.</span>
+    </esp-web-install-button>
+    <p class="muted">Port missing or flashing fails? Hold <b>BOOT</b> on the Super Mini while plugging it in, then try again.</p>
+  </div>
+
+  <div class="card">
+    <strong>3. Open the supply</strong>
+    <p class="muted" style="font-size:1rem">On the same Wi-Fi, open <b>http://picopd.local</b>. With no home Wi-Fi saved,
+      join the <b>PicoPD-XXXX</b> hotspot (password <b>picopd-supply</b>) and open <b>http://192.168.4.1/setup</b>.</p>
+  </div>
+</main>
+<script>
+const btn = document.getElementById('install');
+for (const r of document.querySelectorAll('input[name=variant]')) {
+  r.addEventListener('change', () => { btn.manifest = `manifest-${r.value}.json`; });
+}
+fetch('manifest-picopd.json').then(r => r.json()).then(m => { document.getElementById('ver').textContent = m.version; })
+  .catch(() => { document.getElementById('ver').textContent = 'unknown'; });
+</script>
+</body>
+</html>

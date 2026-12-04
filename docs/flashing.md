@@ -20,16 +20,25 @@ is closed.
 
 ## 2. ESP32-C3
 
-### Option A: prebuilt binary (no tools)
-TODO: browser flasher page (ESP Web Tools) once releases are published. Until then use Option B or esptool:
+### Option A: browser flasher (no tools)
+1. Plug only the Super Mini into the computer with a data USB-C cable.
+2. In Chrome or Edge on a desktop, open **https://apond308.github.io/wifi-pd-supply/**.
+3. Pick your variant, click **Connect**, choose the board's serial port and install.
+4. Right after flashing it offers to send your Wi-Fi details over USB (Improv). Do that, or skip it and use the
+   hotspot later ([setup](using.md)).
+
+If the port doesn't show up or flashing fails, hold **BOOT** on the Super Mini while plugging it in, then retry.
+
+The same files are attached to each [GitHub release](https://github.com/apond308/wifi-pd-supply/releases), for
+esptool:
 
 ```
 pip install esptool
-esptool --chip esp32c3 write-flash 0x0 picopd-supply-merged.bin
+esptool --chip esp32c3 write-flash 0x0 wifi-pd-supply-picopd-merged.bin
 ```
 
 ### Option B: build it yourself
-Install **ESP-IDF v6.0.x** (Espressif's installer: https://docs.espressif.com/projects/esp-idf/en/v6.0.3/esp32c3/get-started/), then from this folder:
+Install **ESP-IDF v6.0.x** (Espressif's installer: https://docs.espressif.com/projects/esp-idf/en/v6.0.3/esp32c3/get-started/), then from the `firmware/` folder:
 
 ```
 idf.py --preset picopd build              # pick your variant, see the table in the README
@@ -38,15 +47,15 @@ idf.py --preset picopd -p <PORT> flash    # PORT: COM5, /dev/ttyACM0, /dev/cu.us
 
 The first build downloads two components (mdns, mqtt) through ESP-IDF's component manager, so it needs internet.
 
-`secrets.h` is **not** needed. To bake your own Wi-Fi in for development, copy `main/secrets.example.h` to
-`main/secrets.h` and fill it in (it's gitignored).
+`secrets.h` is **not** needed. To bake your own Wi-Fi in for development, copy `firmware/main/secrets.example.h` to
+`firmware/main/secrets.h` and fill it in (it's gitignored).
 
 Plug only the Super Mini into USB for this. Its 5 V back-feeds the PicoPD enough for the power chip to answer, so
 you can check the serial log: `idf.py -p <PORT> monitor` should show `AP33772S` found at 0x52 and `alive:` lines.
 
 ## 3. Updates over Wi-Fi
 
-Use the new `picopd-supply.bin` (from `build/<variant>/`, or a release; not the merged one):
+Use the new `picopd-supply.bin` (from `firmware/build/<variant>/`, or a release; not the merged one):
 
 ```
 curl --data-binary @picopd-supply.bin http://picopd.local/api/ota
@@ -56,6 +65,7 @@ curl --data-binary @picopd-supply.bin http://picopd.local/api/ota
 firmware, and it rolls back automatically if the new version fails to start its web server.
 
 ## Building rp2040-sleep
+The source is in `firmware/rp2040-sleep/`.
 Needs the Raspberry Pi Pico SDK 2.x and an `arm-none-eabi` GCC.
 Configure with `-DPICO_NO_PICOTOOL=1`, build, then `arm-none-eabi-objcopy -O binary rp2040_sleep.elf rp2040_sleep.bin`
 and `python bin2uf2.py rp2040_sleep.bin rp2040_sleep.uf2`.

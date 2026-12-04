@@ -31,4 +31,4 @@ To verify before v1 (tracked in the firmware notes):
 - Current readings have a fixed offset the firmware learns while off; linearity under load is not yet verified.
 - With a PPS charger, the chip's under-voltage protection may trip instead of the charger holding constant current.
 - An unidentified device answers at I2C address 0x70 on the prototype.
-- Firmware v0.2.1 boots and serves the page on hardware; setup, Improv and Home Assistant are not yet tested there.
+- Firmware v0.2.1: the page, setup page and Wi-Fi join work on hardware; Bluetooth (Improv) setup and Home Assistant are not yet tested there.

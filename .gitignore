@@ -1,0 +1,18 @@
+# ESP-IDF build output
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
+
+# Secrets: copy secrets.example.h to secrets.h for local development
+secrets.h
+
+# Generated STLs and flasher builds
+hardware/**/*.stl
+flasher/firmware/
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__pycache__/
