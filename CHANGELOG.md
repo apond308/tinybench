@@ -3,7 +3,7 @@
 User-facing changes, newest first. Versions match the firmware version shown at the bottom of the web page.
 
 ## Unreleased
-- Own repository: firmware in `firmware/`, enclosures in `hardware/`, guides in `docs/`.
+- Named TinyBench, in its own repository: firmware in `firmware/`, enclosures in `hardware/`, guides in `docs/`.
 - Browser flasher (ESP Web Tools) published by GitHub Actions; releases carry merged and OTA binaries, STLs and
   `rp2040_sleep.uf2`.
 - Wiring diagram; full CC BY-SA 4.0 text in `hardware/LICENSE.md`.

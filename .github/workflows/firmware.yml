@@ -39,8 +39,8 @@ jobs:
               cd "build/$VARIANT"
               python -m esptool --chip esp32c3 merge-bin -o merged.bin @flash_args'
           mkdir -p out
-          cp "firmware/build/${{ matrix.variant }}/merged.bin" "out/wifi-pd-supply-${{ matrix.variant }}-merged.bin"
-          cp "firmware/build/${{ matrix.variant }}/picopd-supply.bin" "out/wifi-pd-supply-${{ matrix.variant }}-ota.bin"
+          cp "firmware/build/${{ matrix.variant }}/merged.bin" "out/tinybench-${{ matrix.variant }}-merged.bin"
+          cp "firmware/build/${{ matrix.variant }}/picopd-supply.bin" "out/tinybench-${{ matrix.variant }}-ota.bin"
       - uses: actions/upload-artifact@v4
         with:
           name: firmware-${{ matrix.variant }}
@@ -70,10 +70,10 @@ jobs:
           mkdir -p site/firmware
           cp flasher/index.html site/
           for v in picopd picopd-oled; do
-            cp "out/wifi-pd-supply-$v-merged.bin" "site/firmware/$v.bin"
+            cp "out/tinybench-$v-merged.bin" "site/firmware/$v.bin"
             cat > "site/manifest-$v.json" <<EOF
           {
-            "name": "Wi-Fi PD supply ($v)",
+            "name": "TinyBench ($v)",
             "version": "$version",
             "new_install_prompt_erase": true,
             "new_install_improv_wait_time": 15,

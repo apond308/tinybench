@@ -22,19 +22,19 @@ is closed.
 
 ### Option A: browser flasher (no tools)
 1. Plug only the Super Mini into the computer with a data USB-C cable.
-2. In Chrome or Edge on a desktop, open **https://apond308.github.io/wifi-pd-supply/**.
+2. In Chrome or Edge on a desktop, open **https://apond308.github.io/tinybench/**.
 3. Pick your variant, click **Connect**, choose the board's serial port and install.
 4. Right after flashing it offers to send your Wi-Fi details over USB (Improv). Do that, or skip it and use the
    hotspot later ([setup](using.md)).
 
 If the port doesn't show up or flashing fails, hold **BOOT** on the Super Mini while plugging it in, then retry.
 
-The same files are attached to each [GitHub release](https://github.com/apond308/wifi-pd-supply/releases), for
+The same files are attached to each [GitHub release](https://github.com/apond308/tinybench/releases), for
 esptool:
 
 ```
 pip install esptool
-esptool --chip esp32c3 write-flash 0x0 wifi-pd-supply-picopd-merged.bin
+esptool --chip esp32c3 write-flash 0x0 tinybench-picopd-merged.bin
 ```
 
 ### Option B: build it yourself

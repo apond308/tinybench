@@ -1,4 +1,6 @@
-# Pocket Wi-Fi USB-C bench supply
+# TinyBench
+
+**A pocket Wi-Fi USB-C bench supply.**
 
 A gum-pack-sized bench power supply that runs from any USB-C PD charger and is controlled from your phone.
 Plug a charger into the back, take power from the XT30 on the front, and set voltage, current limit and output
@@ -61,7 +63,7 @@ Pick one variant and use its name everywhere: the firmware preset, the case file
 | `rotopd-oled-encoder` | RotoPD Pro | ✅ | ✅ | coming soon | coming soon |
 
 **No tools?** Flash a prebuilt `picopd` or `picopd-oled` firmware from Chrome or Edge with the
-[browser flasher](https://apond308.github.io/wifi-pd-supply/). It can also send your Wi-Fi details right after flashing.
+[browser flasher](https://apond308.github.io/tinybench/). It can also send your Wi-Fi details right after flashing.
 
 Or build the firmware for a variant yourself (ESP-IDF v6.0), from the `firmware/` folder:
 
