@@ -107,4 +107,5 @@ jobs:
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" out/* --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md. Flash from the browser: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+        run: |
+          gh release create "$GITHUB_REF_NAME" out/* --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md. Flash from the browser: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
