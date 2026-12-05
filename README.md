@@ -6,7 +6,9 @@ A gum-pack-sized bench power supply that runs from any USB-C PD charger and is c
 Plug a charger into the back, take power from the XT30 on the front, and set voltage, current limit and output
 on/off from a web page. Live volts, amps, watts and board temperature update several times a second.
 
-![PicoPD Pro version, exploded view](docs/images/picopd_exploded.png)
+![The TinyBench power supply: a small black case with TinyBench on the lid and an XT30 output](docs/images/tinybench_hero.jpg)
+
+![Exploded view: lid, PicoPD Pro with the ESP32-C3 stacked underneath, XT30 output, and the base](docs/images/tinybench_exploded.jpg)
 
 It's built from two off-the-shelf boards and a 3D-printed case, with no custom PCB:
 
