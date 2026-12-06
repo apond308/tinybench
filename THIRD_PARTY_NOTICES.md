@@ -6,7 +6,7 @@ reference to the following:
 | Component | Used for | License |
 |---|---|---|
 | [ESP-IDF](https://github.com/espressif/esp-idf) | ESP32 framework, linked into the firmware | Apache-2.0 |
-| [espressif/mdns](https://components.espressif.com/components/espressif/mdns) | `picopd.local` name, fetched by the component manager | Apache-2.0 |
+| [espressif/mdns](https://components.espressif.com/components/espressif/mdns) | `tinybench.local` name, fetched by the component manager | Apache-2.0 |
 | [espressif/mqtt](https://components.espressif.com/components/espressif/mqtt) | Home Assistant MQTT client, fetched by the component manager | Apache-2.0 |
 | [ESP Web Tools](https://github.com/esphome/esp-web-tools) | Browser flasher page, loaded from a CDN (not bundled) | Apache-2.0 |
 | [Raspberry Pi Pico SDK](https://github.com/raspberrypi/pico-sdk) | `firmware/rp2040-sleep` build; its `pico_sdk_import.cmake` is copied from it unchanged | BSD-3-Clause |

@@ -3,6 +3,10 @@
 User-facing changes, newest first. Versions match the firmware version shown at the bottom of the web page.
 
 ## Unreleased
+- Firmware 0.2.2: the web page is at **http://tinybench.local** (was picopd.local). Home Assistant MQTT topics
+  move from `picopd/...` to `tinybench/...` to match.
+- Status shows on the Super Mini Plus's RGB LED in colour (green on, red tripped, blue hotspot, ...) instead of
+  the plain blue LED. `CONFIG_SUPPLY_LED_RGB=n` keeps the old single-colour behaviour.
 - Named TinyBench, in its own repository: firmware in `firmware/`, enclosures in `hardware/`, guides in `docs/`.
 - Browser flasher (ESP Web Tools) published by GitHub Actions; releases carry merged and OTA binaries, STLs and
   `rp2040_sleep.uf2`.

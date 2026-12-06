@@ -30,7 +30,7 @@ It's built from two off-the-shelf boards and a 3D-printed case, with no custom P
 - Home Assistant integration over MQTT: output switch, voltage, current limit and live readings as entities
 - Web page, JSON API and over-the-air firmware updates (with automatic rollback); no login by default, optional
   device password as a build option
-- Status LED with blink codes, visible through a light pipe
+- RGB status LED (colour + blink code), visible through a light pipe
 - Optional 0.91" OLED lid (in progress)
 
 ## Status

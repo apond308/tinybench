@@ -58,10 +58,10 @@ you can check the serial log: `idf.py -p <PORT> monitor` should show `AP33772S` 
 Use the new `picopd-supply.bin` (from `firmware/build/<variant>/`, or a release; not the merged one):
 
 ```
-curl --data-binary @picopd-supply.bin http://picopd.local/api/ota
+curl --data-binary @picopd-supply.bin http://tinybench.local/api/ota
 ```
 
-(add `-u admin:<device-password>` if you turned the optional password on; or the IP address instead of `picopd.local`). The output turns off, the supply reboots into the new
+(add `-u admin:<device-password>` if you turned the optional password on; or the IP address instead of `tinybench.local`). The output turns off, the supply reboots into the new
 firmware, and it rolls back automatically if the new version fails to start its web server.
 
 ## Building rp2040-sleep

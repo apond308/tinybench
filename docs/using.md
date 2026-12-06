@@ -2,7 +2,7 @@
 
 ## First boot: pick any of three ways to join your Wi-Fi
 
-The supply starts with no Wi-Fi saved. Plug a USB-C PD charger into the back; the LED blinks slowly (1 Hz).
+The supply starts with no Wi-Fi saved. Plug a USB-C PD charger into the back; the LED blinks blue, slowly (1 Hz).
 
 **A. Home Assistant app (Bluetooth).** With HA's *Improv via BLE* integration (needs Bluetooth on your HA
 machine or an ESPHome Bluetooth proxy), HA shows "Improv device found: PicoPD-XXXX" within a minute of power-up.
@@ -16,7 +16,7 @@ the same USB cable. This works whenever the Super Mini is plugged into a compute
 1. Join the Wi-Fi network **`PicoPD-XXXX`**, password **`picopd-supply`**.
 2. Open **http://192.168.4.1/setup**, enter your home Wi-Fi, and save. The supply reboots and joins it.
 
-Then open **http://picopd.local** (or the IP your router shows). There's no login: anyone on your network can
+Then open **http://tinybench.local** (or the IP your router shows). There's no login: anyone on your network can
 open the page, so keep it on a network you trust. Home Assistant MQTT details and a new hotspot password go on the
 same **Settings** page.
 
@@ -72,14 +72,17 @@ the fuse and the charger's own protection cover that.
 
 ## Status LED
 
-| Pattern | Meaning |
+The Super Mini Plus's RGB LED shows the state as a colour and a pattern. On a plain Super Mini with only a
+single-colour LED (build with `CONFIG_SUPPLY_LED_RGB=n`), the same patterns show without the colours.
+
+| Colour and pattern | Meaning |
 |---|---|
-| Solid | Output on |
-| Short blip every 3 s | Output off, all normal |
-| Fast blink (4 Hz) | Tripped (over-current, over-temperature or charger fault). Turn it back on from the page |
-| Slow blink (1 Hz) | Hotspot mode |
-| Double blip every 2 s | Power chip not answering |
-| Very fast flicker | Firmware update in progress |
+| Solid green | Output on |
+| Short white blip every 3 s | Output off, all normal |
+| Red, fast blink (4 Hz) | Tripped (over-current, over-temperature or charger fault). Turn it back on from the page |
+| Blue, slow blink (1 Hz) | Hotspot mode |
+| Purple double blip every 2 s | Power chip not answering |
+| Cyan, very fast flicker | Firmware update in progress |
 
 ## JSON API
 
@@ -97,7 +100,7 @@ Basic auth (`curl -u admin:<password> ...`).
 
 Example:
 ```
-curl -u admin:secret123 http://picopd.local/api/status
-curl -u admin:secret123 -X POST "http://picopd.local/api/set?pdo=2&mv=9000&ma=2000"
-curl -u admin:secret123 -X POST "http://picopd.local/api/output?on=1"
+curl -u admin:secret123 http://tinybench.local/api/status
+curl -u admin:secret123 -X POST "http://tinybench.local/api/set?pdo=2&mv=9000&ma=2000"
+curl -u admin:secret123 -X POST "http://tinybench.local/api/output?on=1"
 ```
