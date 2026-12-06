@@ -8,6 +8,7 @@ reference to the following:
 | [ESP-IDF](https://github.com/espressif/esp-idf) | ESP32 framework, linked into the firmware | Apache-2.0 |
 | [espressif/mdns](https://components.espressif.com/components/espressif/mdns) | `tinybench.local` name, fetched by the component manager | Apache-2.0 |
 | [espressif/mqtt](https://components.espressif.com/components/espressif/mqtt) | Home Assistant MQTT client, fetched by the component manager | Apache-2.0 |
+| [espressif/led_strip](https://components.espressif.com/components/espressif/led_strip) | RGB status LED (WS2812), fetched by the component manager | Apache-2.0 |
 | [ESP Web Tools](https://github.com/esphome/esp-web-tools) | Browser flasher page, loaded from a CDN (not bundled) | Apache-2.0 |
 | [Raspberry Pi Pico SDK](https://github.com/raspberrypi/pico-sdk) | `firmware/rp2040-sleep` build; its `pico_sdk_import.cmake` is copied from it unchanged | BSD-3-Clause |
 | Diodes Inc. AP33772S datasheet (DS46176 Rev. 6-2) | Register map in `firmware/main/ap33772s.*` | Reference only |
@@ -17,5 +18,5 @@ reference to the following:
 PicoPD, RotoPD and CentyLab are names of CentyLab products. This project is independent and not endorsed by
 CentyLab.
 
-Binary releases of the firmware include ESP-IDF, mdns and mqtt (Apache-2.0) and, for `rp2040_sleep.uf2`, parts of the
+Binary releases of the firmware include ESP-IDF, mdns, mqtt and led_strip (Apache-2.0) and, for `rp2040_sleep.uf2`, parts of the
 Pico SDK (BSD-3-Clause). Their license texts are in those projects' repositories.
