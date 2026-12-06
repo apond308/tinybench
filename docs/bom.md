@@ -8,7 +8,7 @@ Prices are rough 2026 estimates in USD, not quotes. Buy a few spares of the smal
 | Qty | Part | Notes | Approx. |
 |---|---|---|---|
 | 1 | CentyLab **PicoPD Pro** | USB PD 3.1 sink, AP33772S, 5 A. Tindie / Lectronz / Elecrow | $20-25 |
-| 1 | **ESP32-C3 Super Mini Plus** (TENSTAR or equivalent) | The "Plus" has the ceramic antenna. 4 MB flash. Its LED is single colour | $3-5 |
+| 1 | **ESP32-C3 Super Mini Plus** (TENSTAR or equivalent) | The "Plus" has the ceramic antenna. 4 MB flash. Its WS2812 RGB LED on GPIO8 is the status light | $3-5 |
 
 ### Inside the case
 | Qty | Part | Notes | Approx. |
